@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForenSketch AI - Features</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="features-page">
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-nav">
+                    <button class="btn btn-ghost btn-sm" onclick="navigateToHomepage()">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Home
+                    </button>
+                    <div class="separator"></div>
+                    <div class="brand">
+                        <i class="fas fa-shield-alt brand-icon"></i>
+                        <h1 class="brand-title">
+                            Foren<span class="brand-accent">Sketch</span> AI
+                        </h1>
+                        <span class="subtitle">Professional Dashboard</span>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="btn btn-ghost btn-sm" onclick="navigateToDashboard()">
+                        <i class="fas fa-eye"></i>
+                        Dashboard
+                    </button>
+                    <button class="btn btn-ghost btn-sm">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <button class="btn btn-ghost btn-sm">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <div class="user-profile">
+                        <div class="avatar">JD</div>
+                        <div class="user-info">
+                            <span class="user-name">John Doe</span>
+                            <span class="user-role">Detective</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-ghost btn-sm logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <div class="welcome-content">
+                <h2 class="welcome-title">Welcome back, Detective</h2>
+                <p class="welcome-description">Choose a forensic analysis tool to get started with your investigation.</p>
+            </div>
+            
+            <!-- Professional Status Indicators -->
+            <div class="status-indicators">
+                <div class="status-indicator status-online">
+                    <div class="status-dot"></div>
+                    <span>System Online</span>
+                </div>
+                <div class="status-indicator status-secure">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure Connection</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-icon bg-blue">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Active Cases</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-green">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">94%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-purple">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">98.2%</div>
+                    <div class="stat-label">AI Accuracy</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-orange">
+                    <i class="fas fa-sparkles"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value">2.1s</div>
+                    <div class="stat-label">Processing Speed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Feature Cards -->
+        <div class="features-grid">
+            <!-- Sketch Construction -->
+            <div class="feature-card" data-feature="sketch-construction">
+                <div class="feature-header bg-gradient-blue">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h3 class="feature-title">Sketch Construction</h3>
+                            <span class="feature-badge">Beginner</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right feature-arrow"></i>
+                </div>
+                <div class="feature-content">
+                    <p class="feature-description">
+                        Create detailed forensic sketches using AI-powered drawing tools and facial feature libraries.
+                    </p>
+                    <div class="feature-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Processing Time:</span>
+                            <span class="detail-value">~2-5 minutes</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Accuracy Rate:</span>
+                            <span class="detail-value text-success">95-98%</span>
+                        </div>
+                    </div>
+                    <div class="feature-footer">
+                        <div class="feature-stats">
+                            <div class="stats-dot bg-blue"></div>
+                            <span>2,341 sketches created</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="launchFeature('sketch-construction')">
+                            Launch
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sketch Recognition -->
+            <div class="feature-card" data-feature="sketch-recognition">
+                <div class="feature-header bg-gradient-green">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h3 class="feature-title">Sketch Recognition</h3>
+                            <span class="feature-badge">Intermediate</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right feature-arrow"></i>
+                </div>
+                <div class="feature-content">
+                    <p class="feature-description">
+                        Match sketches against databases and identify potential matches with advanced AI algorithms.
+                    </p>
+                    <div class="feature-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Processing Time:</span>
+                            <span class="detail-value">~2-5 minutes</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Accuracy Rate:</span>
+                            <span class="detail-value text-success">95-98%</span>
+                        </div>
+                    </div>
+                    <div class="feature-footer">
+                        <div class="feature-stats">
+                            <div class="stats-dot bg-green"></div>
+                            <span>15,892 matches found</span>
+                        </div>
+                        <button class="btn btn-success btn-sm" onclick="launchFeature('sketch-recognition')">
+                            Launch
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real Photo Generation -->
+            <div class="feature-card" data-feature="photo-generation">
+                <div class="feature-header bg-gradient-purple">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h3 class="feature-title">Real Photo Generation</h3>
+                            <span class="feature-badge">Advanced</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right feature-arrow"></i>
+                </div>
+                <div class="feature-content">
+                    <p class="feature-description">
+                        Transform forensic sketches into photorealistic images using cutting-edge generative AI.
+                    </p>
+                    <div class="feature-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Processing Time:</span>
+                            <span class="detail-value">~2-5 minutes</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Accuracy Rate:</span>
+                            <span class="detail-value text-success">95-98%</span>
+                        </div>
+                    </div>
+                    <div class="feature-footer">
+                        <div class="feature-stats">
+                            <div class="stats-dot bg-purple"></div>
+                            <span>5,672 photos generated</span>
+                        </div>
+                        <button class="btn btn-purple btn-sm" onclick="launchFeature('photo-generation')">
+                            Launch
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Age Progression -->
+            <div class="feature-card" data-feature="age-progression">
+                <div class="feature-header bg-gradient-orange">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h3 class="feature-title">Age Progression</h3>
+                            <span class="feature-badge">Advanced</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right feature-arrow"></i>
+                </div>
+                <div class="feature-content">
+                    <p class="feature-description">
+                        Project how subjects might look at different ages using temporal AI modeling.
+                    </p>
+                    <div class="feature-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Processing Time:</span>
+                            <span class="detail-value">~2-5 minutes</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Accuracy Rate:</span>
+                            <span class="detail-value text-success">95-98%</span>
+                        </div>
+                    </div>
+                    <div class="feature-footer">
+                        <div class="feature-stats">
+                            <div class="stats-dot bg-orange"></div>
+                            <span>1,234 progressions</span>
+                        </div>
+                        <button class="btn btn-orange btn-sm" onclick="launchFeature('age-progression')">
+                            Launch
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Age Regression -->
+            <div class="feature-card" data-feature="age-regression">
+                <div class="feature-header bg-gradient-red">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <i class="fas fa-undo"></i>
+                        </div>
+                        <div class="feature-info">
+                            <h3 class="feature-title">Age Regression</h3>
+                            <span class="feature-badge">Expert</span>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right feature-arrow"></i>
+                </div>
+                <div class="feature-content">
+                    <p class="feature-description">
+                        Reverse aging effects to see how subjects looked in the past with precision AI.
+                    </p>
+                    <div class="feature-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Processing Time:</span>
+                            <span class="detail-value">~2-5 minutes</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Accuracy Rate:</span>
+                            <span class="detail-value text-success">95-98%</span>
+                        </div>
+                    </div>
+                    <div class="feature-footer">
+                        <div class="feature-stats">
+                            <div class="stats-dot bg-red"></div>
+                            <span>892 regressions</span>
+                        </div>
+                        <button class="btn btn-danger btn-sm" onclick="launchFeature('age-regression')">
+                            Launch
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+            <div class="activity-header">
+                <div class="activity-info">
+                    <h3 class="activity-title">Recent Activity</h3>
+                    <p class="activity-description">Your latest forensic analysis sessions</p>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="navigateToDashboard()">
+                    View All
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon bg-blue">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4 class="activity-name">Case #2024-001 Sketch</h4>
+                        <p class="activity-time">Created 2 hours ago</p>
+                    </div>
+                    <div class="activity-status status-completed">Completed</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon bg-purple">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4 class="activity-name">Photo Generation - Suspect ID</h4>
+                        <p class="activity-time">Generated 5 hours ago</p>
+                    </div>
+                    <div class="activity-status status-progress">In Progress</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon bg-green">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4 class="activity-name">Database Match Found</h4>
+                        <p class="activity-time">Match found yesterday</p>
+                    </div>
+                    <div class="activity-status status-review">Review Required</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/features.js"></script>
+</body>
+</html>

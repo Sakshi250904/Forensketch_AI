@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForenSketch AI - Analytics Dashboard</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-nav">
+                    <button class="btn btn-ghost btn-sm" onclick="navigateToFeatures()">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Main
+                    </button>
+                    <div class="separator"></div>
+                    <div class="brand">
+                        <i class="fas fa-shield-alt brand-icon"></i>
+                        <h1 class="brand-title">Analytics Dashboard</h1>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="btn btn-outline btn-sm">
+                        <i class="fas fa-download"></i>
+                        Export Data
+                    </button>
+                    <button class="btn btn-outline btn-sm">
+                        <i class="fas fa-filter"></i>
+                        Filter
+                    </button>
+                    <select class="period-selector" id="periodSelector">
+                        <option value="7d">Last 7 days</option>
+                        <option value="30d" selected>Last 30 days</option>
+                        <option value="90d">Last 90 days</option>
+                        <option value="1y">Last year</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Stats Cards -->
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-content">
+                    <div class="stat-info">
+                        <p class="stat-title">Total Cases</p>
+                        <p class="stat-value">1,247</p>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+12%</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon bg-blue">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-content">
+                    <div class="stat-info">
+                        <p class="stat-title">Active Cases</p>
+                        <p class="stat-value">89</p>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+8%</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon bg-green">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-content">
+                    <div class="stat-info">
+                        <p class="stat-title">Success Rate</p>
+                        <p class="stat-value">94.2%</p>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+2.1%</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon bg-purple">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-content">
+                    <div class="stat-info">
+                        <p class="stat-title">Avg. Processing Time</p>
+                        <p class="stat-value">2.3m</p>
+                        <div class="stat-change negative">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>-15%</span>
+                        </div>
+                    </div>
+                    <div class="stat-icon bg-orange">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Tabs -->
+        <div class="dashboard-tabs">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="overview">Overview</button>
+                <button class="tab-button" data-tab="cases">Cases</button>
+                <button class="tab-button" data-tab="performance">Performance</button>
+                <button class="tab-button" data-tab="analytics">Analytics</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview-tab">
+                <div class="dashboard-grid">
+                    <!-- Activity Chart -->
+                    <div class="dashboard-card chart-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-chart-line text-blue"></i>
+                                Weekly Activity
+                            </div>
+                            <p class="card-description">Daily usage across all AI features</p>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="activityChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Feature Usage -->
+                    <div class="dashboard-card chart-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-database text-purple"></i>
+                                Feature Usage Distribution
+                            </div>
+                            <p class="card-description">How users interact with different AI tools</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="chart-container">
+                                <canvas id="featureChart" width="300" height="300"></canvas>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color bg-blue"></div>
+                                    <span>Sketch Construction</span>
+                                    <span class="legend-value">35%</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color bg-green"></div>
+                                    <span>Recognition</span>
+                                    <span class="legend-value">28%</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color bg-purple"></div>
+                                    <span>Photo Generation</span>
+                                    <span class="legend-value">20%</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color bg-orange"></div>
+                                    <span>Age Progression</span>
+                                    <span class="legend-value">10%</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color bg-red"></div>
+                                    <span>Age Regression</span>
+                                    <span class="legend-value">7%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cases Tab -->
+            <div class="tab-content" id="cases-tab">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-file-alt text-green"></i>
+                            Recent Cases
+                        </div>
+                        <p class="card-description">Latest forensic analysis cases and their status</p>
+                        <button class="btn btn-outline btn-sm">
+                            <i class="fas fa-search"></i>
+                            Search Cases
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div class="cases-list">
+                            <div class="case-item">
+                                <div class="case-info">
+                                    <div class="case-icon bg-blue">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <div class="case-details">
+                                        <div class="case-header">
+                                            <h4 class="case-id">Case #2024-001</h4>
+                                            <span class="case-type">Sketch Construction</span>
+                                        </div>
+                                        <p class="case-title">Missing Person Case</p>
+                                        <div class="case-meta">
+                                            <span>Det. Johnson</span>
+                                            <span>•</span>
+                                            <span>2025-01-09</span>
+                                            <span>•</span>
+                                            <span>Accuracy: 98%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="case-actions">
+                                    <div class="progress-indicator">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 98%"></div>
+                                        </div>
+                                        <span class="progress-text">98%</span>
+                                    </div>
+                                    <span class="case-status status-completed">Completed</span>
+                                </div>
+                            </div>
+
+                            <div class="case-item">
+                                <div class="case-info">
+                                    <div class="case-icon bg-purple">
+                                        <i class="fas fa-camera"></i>
+                                    </div>
+                                    <div class="case-details">
+                                        <div class="case-header">
+                                            <h4 class="case-id">Case #2024-002</h4>
+                                            <span class="case-type">Photo Generation</span>
+                                        </div>
+                                        <p class="case-title">Bank Robbery Suspect</p>
+                                        <div class="case-meta">
+                                            <span>Det. Smith</span>
+                                            <span>•</span>
+                                            <span>2025-01-09</span>
+                                            <span>•</span>
+                                            <span>Accuracy: 92%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="case-actions">
+                                    <div class="progress-indicator">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 92%"></div>
+                                        </div>
+                                        <span class="progress-text">92%</span>
+                                    </div>
+                                    <span class="case-status status-progress">In Progress</span>
+                                </div>
+                            </div>
+
+                            <div class="case-item">
+                                <div class="case-info">
+                                    <div class="case-icon bg-orange">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="case-details">
+                                        <div class="case-header">
+                                            <h4 class="case-id">Case #2024-003</h4>
+                                            <span class="case-type">Age Progression</span>
+                                        </div>
+                                        <p class="case-title">Cold Case Review</p>
+                                        <div class="case-meta">
+                                            <span>Det. Wilson</span>
+                                            <span>•</span>
+                                            <span>2025-01-08</span>
+                                            <span>•</span>
+                                            <span>Accuracy: 89%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="case-actions">
+                                    <div class="progress-indicator">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 89%"></div>
+                                        </div>
+                                        <span class="progress-text">89%</span>
+                                    </div>
+                                    <span class="case-status status-review">Review</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Tab -->
+            <div class="tab-content" id="performance-tab">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-bolt text-yellow"></i>
+                                System Performance
+                            </div>
+                            <p class="card-description">AI processing speed and accuracy metrics</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="performance-metrics">
+                                <div class="metric-item">
+                                    <div class="metric-header">
+                                        <span>Average Processing Speed</span>
+                                        <span class="metric-value">2.3s</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill bg-blue" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-header">
+                                        <span>AI Accuracy Rate</span>
+                                        <span class="metric-value">98.2%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill bg-green" style="width: 98%"></div>
+                                    </div>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-header">
+                                        <span>System Uptime</span>
+                                        <span class="metric-value">99.9%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill bg-purple" style="width: 99.9%"></div>
+                                    </div>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-header">
+                                        <span>User Satisfaction</span>
+                                        <span class="metric-value">94%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill bg-orange" style="width: 94%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <i class="fas fa-users text-indigo"></i>
+                                User Activity
+                            </div>
+                            <p class="card-description">Active users and engagement metrics</p>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="userActivityChart" width="400" height="250"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div class="tab-content" id="analytics-tab">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-eye text-pink"></i>
+                            Advanced Analytics
+                        </div>
+                        <p class="card-description">Detailed insights and predictive analytics</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="analytics-grid">
+                            <div class="analytics-section">
+                                <h4>Success Predictions</h4>
+                                <div class="analytics-items">
+                                    <div class="analytics-item">
+                                        <span>High Success Rate</span>
+                                        <span class="text-success">78%</span>
+                                    </div>
+                                    <div class="analytics-item">
+                                        <span>Medium Success Rate</span>
+                                        <span class="text-warning">18%</span>
+                                    </div>
+                                    <div class="analytics-item">
+                                        <span>Low Success Rate</span>
+                                        <span class="text-danger">4%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="analytics-section">
+                                <h4>Resource Usage</h4>
+                                <div class="analytics-items">
+                                    <div class="analytics-item">
+                                        <span>CPU Usage</span>
+                                        <span>34%</span>
+                                    </div>
+                                    <div class="analytics-item">
+                                        <span>Memory Usage</span>
+                                        <span>67%</span>
+                                    </div>
+                                    <div class="analytics-item">
+                                        <span>Storage</span>
+                                        <span>45%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="analytics-section">
+                                <h4>Quality Metrics</h4>
+                                <div class="analytics-items">
+                                    <div class="analytics-item">
+                                        <span>Image Quality</span>
+                                        <span class="text-success">Excellent</span>
+                                    </div>
+                                    <div class="analytics-item">
+                                        <span>Match Confidence</span>
+                                        <span class="text-blue">High</span>
+                                    </div>
+                                    <div class="analytics-item">
+                                        <span>Processing Speed</span>
+                                        <span class="text-success">Optimal</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>
